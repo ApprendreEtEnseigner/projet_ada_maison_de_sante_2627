@@ -1,3 +1,4 @@
+-- dernière mise à jour: 29/12/2026 11:15
 with Ada.Text_IO, Ada.IO_Exceptions, outils, medecin, centre;
 use Ada.Text_IO, outils, medecin, centre;
 
