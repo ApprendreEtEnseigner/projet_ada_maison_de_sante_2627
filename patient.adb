@@ -1,3 +1,5 @@
+-- dernière mise à jour: 30/12/2026
+
 package body patient is
 
    -- ------------------------------------------------------------------
@@ -25,9 +27,9 @@ package body patient is
       P :=
         (Identite         => (Prenom => NOM_VIDE, Nom => NOM_VIDE),
          Est_Femme        => False,
-         Traitants        => (others => NOM_VIDE),
+         Traitants        => (others => Id_VIDE),
          Nb_Consults      => 0,
-         Derniere_Consult => (J => 1, M => jan, A => 2026),
+         Derniere_Consult => (J => 13, M => jan, A => 2027),
          Examens          => (others => aucun),
          Montant_Total    => 0.0);
    end SaisiePatient;
@@ -39,9 +41,9 @@ package body patient is
    end AfficherFiche;
 
    procedure DefinirTraitant
-     (P : in out T_Patient; Spe : in T_Specialite; Nom_Med : in T_Mot)
+     (P : in out T_Patient; Spe : in T_Specialite; Id_Med : in T_Identite)
    is
-      pragma Unreferenced (P, Spe, Nom_Med);
+      pragma Unreferenced (P, Spe, Id_Med);
    begin
       null;
    end DefinirTraitant;

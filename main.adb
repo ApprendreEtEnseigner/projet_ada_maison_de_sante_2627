@@ -1,4 +1,5 @@
--- dernière mise à jour: 29/12/2026 11:15
+-- dernière mise à jour: 30/12/2026
+
 with Ada.Text_IO, Ada.IO_Exceptions, outils, medecin, centre;
 use Ada.Text_IO, outils, medecin, centre;
 
@@ -9,13 +10,15 @@ procedure main is
    -- ------------------------------------------------------------------
 
    procedure SousMenuPatients (C : in out T_Centre) is
-      Choix_P             : Character;
-      Nom_Med_S, Prenom_S : String (1 .. TAILLE_NOM);
-      Nom_S               : String (1 .. TAILLE_NOM);
-      L1, L2, L3          : Natural;
-      Prenom_M, Nom_M     : T_Mot;
-      Est_Femme           : Boolean;
-      Sp                  : T_Specialite;
+      Choix_P                 : Character;
+      Prenom_Med_S, Nom_Med_S : String (1 .. TAILLE_NOM);
+      L0                      : Natural;
+      Nom_S                   : String (1 .. TAILLE_NOM);
+      Prenom_S                : String (1 .. TAILLE_NOM);
+      L1, L2, L3              : Natural;
+      Prenom_M, Nom_M         : T_Mot;
+      Est_Femme               : Boolean;
+      Sp                      : T_Specialite;
    begin
       loop
          New_Line;
@@ -31,13 +34,17 @@ procedure main is
 
          case Choix_P is
             when '1'    =>
-               SaisirStringNonVide ("Praticien traitant : ", Nom_Med_S, L1);
+               SaisirStringNonVide
+                 ("Prenom du praticien traitant : ", Prenom_Med_S, L0);
+               SaisirStringNonVide
+                 ("Nom du praticien traitant : ", Nom_Med_S, L1);
                SaisirStringNonVide ("Prenom du patient : ", Prenom_S, L2);
                SaisirStringNonVide ("Nom du patient : ", Nom_S, L3);
                SaisirOuiNon
                  ("Le patient est-il une femme (O/N) ? ", Est_Femme);
                addPatient
                  (C,
+                  Prenom_Med_S (1 .. L0),
                   Nom_Med_S (1 .. L1),
                   Prenom_S (1 .. L2),
                   Nom_S (1 .. L3),
@@ -76,12 +83,12 @@ procedure main is
    end SousMenuPatients;
 
    procedure SousMenuPraticiens (C : in out T_Centre) is
-      Choix_M   : Character;
-      Nom_Med_S : String (1 .. TAILLE_NOM);
-      L         : Natural;
-      Nom_Med_M : T_Mot;
-      Sp        : T_Specialite;
-      Tarif     : Float;
+      Choix_M                 : Character;
+      Prenom_Med_S, Nom_Med_S : String (1 .. TAILLE_NOM);
+      Lp, Ln                  : Natural;
+      Id_Med                  : T_Identite;
+      Sp                      : T_Specialite;
+      Tarif                   : Float;
    begin
       loop
          New_Line;
@@ -98,15 +105,20 @@ procedure main is
 
          case Choix_M is
             when '1'    =>
-               SaisirStringNonVide ("Nom du praticien : ", Nom_Med_S, L);
+               SaisirStringNonVide
+                 ("Prenom du praticien : ", Prenom_Med_S, Lp);
+               SaisirStringNonVide ("Nom du praticien : ", Nom_Med_S, Ln);
                SaisirSpecialite (Sp);
                SaisirFloatPositif ("Tarif de la consultation : ", Tarif);
-               addMedecin (C, Nom_Med_S (1 .. L), Sp, Tarif);
+               addMedecin
+                 (C, Prenom_Med_S (1 .. Lp), Nom_Med_S (1 .. Ln), Sp, Tarif);
 
             when '2'    =>
                SaisirChaineVersMot
-                 ("Nom du praticien a supprimer : ", Nom_Med_M);
-               SupprimerMedecin (C, Nom_Med_M);
+                 ("Prenom du praticien a supprimer : ", Id_Med.Prenom);
+               SaisirChaineVersMot
+                 ("Nom du praticien a supprimer : ", Id_Med.Nom);
+               SupprimerMedecin (C, Id_Med);
 
             when '3'    =>
                AfficherTousMedecins (C);
@@ -116,16 +128,19 @@ procedure main is
                AfficherMedecinsSpecialite (C, Sp);
 
             when '5'    =>
-               SaisirChaineVersMot ("Nom du praticien : ", Nom_Med_M);
-               VisualiserMedecin (C, Nom_Med_M);
+               SaisirChaineVersMot ("Prenom du praticien : ", Id_Med.Prenom);
+               SaisirChaineVersMot ("Nom du praticien : ", Id_Med.Nom);
+               VisualiserMedecin (C, Id_Med);
 
             when '6'    =>
-               SaisirChaineVersMot ("Nom du praticien : ", Nom_Med_M);
-               RealiserConsultMedecin (C, Nom_Med_M);
+               SaisirChaineVersMot ("Prenom du praticien : ", Id_Med.Prenom);
+               SaisirChaineVersMot ("Nom du praticien : ", Id_Med.Nom);
+               RealiserConsultMedecin (C, Id_Med);
 
             when '7'    =>
-               SaisirChaineVersMot ("Nom du praticien : ", Nom_Med_M);
-               RealiserJourneeMedecin (C, Nom_Med_M);
+               SaisirChaineVersMot ("Prenom du praticien : ", Id_Med.Prenom);
+               SaisirChaineVersMot ("Nom du praticien : ", Id_Med.Nom);
+               RealiserJourneeMedecin (C, Id_Med);
 
             when 'R'    =>
                exit;
@@ -210,36 +225,36 @@ procedure main is
       C.Nb_Medecins := 0;
       C.Nb_Patients := 0;
 
-      -- 7 praticiens (tarifs en Float)
-      addMedecin (C, "Sleep ", dentiste, 28.0);
-      addMedecin (C, "Greene ", general, 25.0);
-      addMedecin (C, "Ross ", general, 25.0);
-      addMedecin (C, "Carter ", ophtalmo, 25.0);
-      addMedecin (C, "Who ", dermato, 25.0);
-      addMedecin (C, "House ", kine, 25.0);
-      addMedecin (C, "White ", gyneco, 25.0);
+      -- 7 praticiens (tarifs en Float ; prenoms provisoires pour T_Identite)
+      addMedecin (C, "Alice ", "Sleep ", dentiste, 28.0);
+      addMedecin (C, "Marc ", "Greene ", general, 25.0);
+      addMedecin (C, "Luc ", "Ross ", general, 25.0);
+      addMedecin (C, "Clara ", "Carter ", ophtalmo, 25.0);
+      addMedecin (C, "Tom ", "Who ", dermato, 25.0);
+      addMedecin (C, "Paul ", "House ", kine, 25.0);
+      addMedecin (C, "Eva ", "White ", gyneco, 25.0);
 
-      -- 20 patients
-      addPatient (C, "Sleep ", "Michelle ", "Ine ", True);
-      addPatient (C, "Sleep ", "Harry ", "Potter ", False);
-      addPatient (C, "Sleep ", "Jean ", "Neymar ", False);
-      addPatient (C, "Sleep ", "Thomas ", "Omalley ", False);
-      addPatient (C, "Greene ", "Kevin ", "Costner ", False);
-      addPatient (C, "Greene ", "Barbara ", "Papa ", True);
-      addPatient (C, "Greene ", "Thomas ", "Photo ", False);
-      addPatient (C, "Ross ", "Hermione ", "Granger ", True);
-      addPatient (C, "Who ", "Harry ", "Covaire ", False);
-      addPatient (C, "Who ", "Sophie ", "Fonfec ", True);
-      addPatient (C, "Who ", "John ", "Doff ", False);
-      addPatient (C, "Who ", "Judas ", "Nana ", False);
-      addPatient (C, "Who ", "Sacha ", "Touille ", False);
-      addPatient (C, "Who ", "Laury ", "Culaire ", True);
-      addPatient (C, "Who ", "Deby ", "Scott ", True);
-      addPatient (C, "House ", "Anna ", "Konda ", True);
-      addPatient (C, "House ", "Agathe ", "Deblouz ", True);
-      addPatient (C, "House ", "Oussama ", "Lerbon ", False);
-      addPatient (C, "House ", "Elie ", "Quoptaire ", False);
-      addPatient (C, "House ", "Mehdi ", "Caman ", False);
+      -- 20 patients (memes couples prenom/nom praticien)
+      addPatient (C, "Alice ", "Sleep ", "Michelle ", "Ine ", True);
+      addPatient (C, "Alice ", "Sleep ", "Harry ", "Potter ", False);
+      addPatient (C, "Alice ", "Sleep ", "Jean ", "Neymar ", False);
+      addPatient (C, "Alice ", "Sleep ", "Thomas ", "Omalley ", False);
+      addPatient (C, "Marc ", "Greene ", "Kevin ", "Costner ", False);
+      addPatient (C, "Marc ", "Greene ", "Barbara ", "Papa ", True);
+      addPatient (C, "Marc ", "Greene ", "Thomas ", "Photo ", False);
+      addPatient (C, "Luc ", "Ross ", "Hermione ", "Granger ", True);
+      addPatient (C, "Tom ", "Who ", "Harry ", "Covaire ", False);
+      addPatient (C, "Tom ", "Who ", "Sophie ", "Fonfec ", True);
+      addPatient (C, "Tom ", "Who ", "John ", "Doff ", False);
+      addPatient (C, "Tom ", "Who ", "Judas ", "Nana ", False);
+      addPatient (C, "Tom ", "Who ", "Sacha ", "Touille ", False);
+      addPatient (C, "Tom ", "Who ", "Laury ", "Culaire ", True);
+      addPatient (C, "Tom ", "Who ", "Deby ", "Scott ", True);
+      addPatient (C, "Paul ", "House ", "Anna ", "Konda ", True);
+      addPatient (C, "Paul ", "House ", "Agathe ", "Deblouz ", True);
+      addPatient (C, "Paul ", "House ", "Oussama ", "Lerbon ", False);
+      addPatient (C, "Paul ", "House ", "Elie ", "Quoptaire ", False);
+      addPatient (C, "Paul ", "House ", "Mehdi ", "Caman ", False);
 
       -- 17 RDV (rejet attendu sur Oussama Lerbon chez gyneco)
       addRdv (C, "Hermione ", "Granger ", general);
@@ -259,6 +274,7 @@ procedure main is
       addRdv (C, "Oussama ", "Lerbon ", gyneco); -- erreur attendue
       addRdv (C, "Elie ", "Quoptaire ", dermato);
       addRdv (C, "Mehdi ", "Caman ", kine);
+
    end InitialiserCentre;
 
    procedure InitialiserDateDepart (C : in out T_Centre) is

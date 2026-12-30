@@ -1,3 +1,5 @@
+-- dernière mise à jour: 30/12/2026
+
 package outils is
 
    TAILLE_NOM : constant Positive := 25; -- Longueur max d'un nom/prénom
@@ -16,6 +18,8 @@ package outils is
       Prenom : T_Mot := NOM_VIDE;
       Nom    : T_Mot := NOM_VIDE;
    end record;
+
+   ID_VIDE : constant T_Identite := (Prenom => NOM_VIDE, Nom => NOM_VIDE);
 
    type T_Mois is
      (jan, fev, mar, avr, mai, jun, jul, aout, sept, oct, nov, dec);

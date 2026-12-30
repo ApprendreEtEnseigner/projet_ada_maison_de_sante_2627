@@ -1,3 +1,5 @@
+-- dernière mise à jour: 30/12/2026
+
 with Ada.Text_IO, Ada.Characters.Handling;
 use Ada.Text_IO, Ada.Characters.Handling;
 
@@ -81,22 +83,22 @@ package body outils is
    -- 4. Utilitaires de saisie securisee
    -- ------------------------------------------------------------------
 
-   -- Gere les lignes vides, les saisies de plus d'un caractere et la casse
+   -- Gere les Ss vides, les saisies de plus d'un caractere et la casse
    procedure SaisirChoix (Invite : in String; C : out Character) is
-      Ligne   : String (1 .. 80);
-      Dernier : Natural;
+      S : String (1 .. 80);
+      k : Natural;
    begin
       loop
          Put (Invite);
-         Get_Line (Ligne, Dernier);
-         if Dernier = Ligne'Last then
+         Get_Line (S, k);
+         if k = S'Last then
             Skip_Line;
-            Put_Line ("Entree trop longue. Saisissez un seul caractere.");
-         elsif Dernier = 1 then
-            C := To_Upper (Ligne (1));
+            Put_Line ("Saisie trop longue. Saisissez un seul caractere.");
+         elsif k = 1 then
+            C := To_Upper (S (1));
             exit;
          else
-            Put_Line ("Saisissez exactement un caractere.");
+            Put_Line ("Saisissez uniquement un caractere.");
          end if;
       end loop;
    end SaisirChoix;

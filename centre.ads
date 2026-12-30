@@ -1,3 +1,5 @@
+-- dernière mise à jour: 30/12/2026
+
 with outils, patient, medecin; use outils, patient, medecin;
 
 package centre is
@@ -22,8 +24,7 @@ package centre is
    -- Fonctions
 
    -- Retourne l'indice du praticien (0 si absent)
-   function ChercherMedecin
-     (C : T_Centre; Nom_Med : T_Identite) return Natural;
+   function ChercherMedecin (C : T_Centre; Id_Med : T_Identite) return Natural;
 
    -- Retourne l'indice du patient (Prenom, Nom) dans C.Patients (0 si absent)
    function ChercherPatient (C : T_Centre; Prenom, Nom : T_Mot) return Natural;
@@ -36,17 +37,19 @@ package centre is
    -- Ajoute un nouveau praticien dans le centre
    procedure addMedecin
      (C          : in out T_Centre;
+      Prenom_Med : in String;
       Nom_Med    : in String;
       Specialite : in T_Specialite;
       Tarif      : in Float);
 
    -- Ajoute un patient
    procedure addPatient
-     (C         : in out T_Centre;
-      Nom_Med   : in String;
-      Prenom    : in String;
-      Nom       : in String;
-      Est_Femme : in Boolean);
+     (C          : in out T_Centre;
+      Prenom_Med : in String;
+      Nom_Med    : in String;
+      Prenom     : in String;
+      Nom        : in String;
+      Est_Femme  : in Boolean);
 
    -- Ajoute une demande de rendez-vous
    procedure addRdv
@@ -72,20 +75,22 @@ package centre is
    procedure AfficherTousMedecins (C : in T_Centre);
 
    -- Visualise les informations d'un praticien
-   procedure VisualiserMedecin (C : in T_Centre; Nom_Med : in T_Mot);
+   procedure VisualiserMedecin (C : in T_Centre; Id_Med : in T_Identite);
 
    -- Affiche les praticiens d'une spécialité
    procedure AfficherMedecinsSpecialite
      (C : in T_Centre; Spe : in T_Specialite);
 
    -- Réalise une consultation d'un praticien
-   procedure RealiserConsultMedecin (C : in out T_Centre; Nom_Med : in T_Mot);
+   procedure RealiserConsultMedecin
+     (C : in out T_Centre; Id_Med : in T_Identite);
 
    -- Réalise toutes les consultations du jour
-   procedure RealiserJourneeMedecin (C : in out T_Centre; Nom_Med : in T_Mot);
+   procedure RealiserJourneeMedecin
+     (C : in out T_Centre; Id_Med : in T_Identite);
 
    -- Supprime un praticien
-   procedure SupprimerMedecin (C : in out T_Centre; Nom_Med : in T_Mot);
+   procedure SupprimerMedecin (C : in out T_Centre; Id_Med : in T_Identite);
 
    -- Affiche les patients ayant eu le plus grand nombre de consultations
    procedure AfficherPatientsMaxConsults (C : in T_Centre);

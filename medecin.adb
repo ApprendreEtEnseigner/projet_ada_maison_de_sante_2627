@@ -1,11 +1,13 @@
+-- dernière mise à jour: 30/12/2026
+
 package body medecin is
 
    -- ------------------------------------------------------------------
    -- Fonctions [BOUCHONS TEMPORAIRES]
    -- ------------------------------------------------------------------
 
-   function MemeMedecin (M : T_Medecin; Nom_Med : T_Mot) return Boolean is
-      pragma Unreferenced (M, Nom_Med);
+   function MemeMedecin (M : T_Medecin; Id_Med : T_Identite) return Boolean is
+      pragma Unreferenced (M, Id_Med);
    begin
       return False;
    end MemeMedecin;

@@ -1,3 +1,5 @@
+-- dernière mise à jour: 30/12/2026
+
 with Ada.Text_IO; use Ada.Text_IO;
 
 package body centre is
@@ -6,9 +8,9 @@ package body centre is
    -- Fonctions [BOUCHONS TEMPORAIRES]
    -- ------------------------------------------------------------------
 
-   function ChercherMedecin (C : T_Centre; Nom_Med : T_Identite) return Natural
+   function ChercherMedecin (C : T_Centre; Id_Med : T_Identite) return Natural
    is
-      pragma Unreferenced (C, Nom_Med);
+      pragma Unreferenced (C, Id_Med);
    begin
       return 0;
    end ChercherMedecin;
@@ -32,23 +34,25 @@ package body centre is
 
    procedure addMedecin
      (C          : in out T_Centre;
+      Prenom_Med : in String;
       Nom_Med    : in String;
       Specialite : in T_Specialite;
       Tarif      : in Float)
    is
-      pragma Unreferenced (C, Nom_Med, Specialite, Tarif);
+      pragma Unreferenced (C, Prenom_Med, Nom_Med, Specialite, Tarif);
    begin
       null;
    end addMedecin;
 
    procedure addPatient
-     (C         : in out T_Centre;
-      Nom_Med   : in String;
-      Prenom    : in String;
-      Nom       : in String;
-      Est_Femme : in Boolean)
+     (C          : in out T_Centre;
+      Prenom_Med : in String;
+      Nom_Med    : in String;
+      Prenom     : in String;
+      Nom        : in String;
+      Est_Femme  : in Boolean)
    is
-      pragma Unreferenced (C, Nom_Med, Prenom, Nom, Est_Femme);
+      pragma Unreferenced (C, Prenom_Med, Nom_Med, Prenom, Nom, Est_Femme);
    begin
       null;
    end addPatient;
@@ -96,8 +100,8 @@ package body centre is
       Put_Line ("[TODO] AfficherTousMedecins");
    end AfficherTousMedecins;
 
-   procedure VisualiserMedecin (C : in T_Centre; Nom_Med : in T_Mot) is
-      pragma Unreferenced (C, Nom_Med);
+   procedure VisualiserMedecin (C : in T_Centre; Id_Med : in T_Identite) is
+      pragma Unreferenced (C, Id_Med);
    begin
       Put_Line ("[TODO] VisualiserMedecin");
    end VisualiserMedecin;
@@ -110,22 +114,24 @@ package body centre is
       Put_Line ("[TODO] AfficherMedecinsSpecialite");
    end AfficherMedecinsSpecialite;
 
-   procedure RealiserConsultMedecin (C : in out T_Centre; Nom_Med : in T_Mot)
+   procedure RealiserConsultMedecin
+     (C : in out T_Centre; Id_Med : in T_Identite)
    is
-      pragma Unreferenced (C, Nom_Med);
+      pragma Unreferenced (C, Id_Med);
    begin
       Put_Line ("[TODO] RealiserConsultMedecin");
    end RealiserConsultMedecin;
 
-   procedure RealiserJourneeMedecin (C : in out T_Centre; Nom_Med : in T_Mot)
+   procedure RealiserJourneeMedecin
+     (C : in out T_Centre; Id_Med : in T_Identite)
    is
-      pragma Unreferenced (C, Nom_Med);
+      pragma Unreferenced (C, Id_Med);
    begin
       Put_Line ("[TODO] RealiserJourneeMedecin");
    end RealiserJourneeMedecin;
 
-   procedure SupprimerMedecin (C : in out T_Centre; Nom_Med : in T_Mot) is
-      pragma Unreferenced (C, Nom_Med);
+   procedure SupprimerMedecin (C : in out T_Centre; Id_Med : in T_Identite) is
+      pragma Unreferenced (C, Id_Med);
    begin
       Put_Line ("[TODO] SupprimerMedecin");
    end SupprimerMedecin;
