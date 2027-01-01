@@ -1,4 +1,4 @@
--- dernière mise à jour: 30/12/2026
+-- dernière mise à jour: 1/1/2027
 
 with outils, medecin; use outils, medecin;
 
@@ -41,7 +41,7 @@ package patient is
    -- Affiche la fiche d'un patient
    procedure AfficherFiche (P : in T_Patient);
 
-   -- Définit le nom du praticien traitant pour une spécialité
+   -- Définit l'identité (prenom et nom via T_Identite) du praticien traitant pour une spécialité
    procedure DefinirTraitant
      (P : in out T_Patient; Spe : in T_Specialite; Id_Med : in T_Identite);
 

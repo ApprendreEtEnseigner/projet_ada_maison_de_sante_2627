@@ -13,3 +13,8 @@
 /outils.ali
 /outils.exe
 /outils.o
+/test_outils.adb
+/test_outils.ali
+/test_outils.exe
+/test_outils.o
+

@@ -1,4 +1,4 @@
--- dernière mise à jour: 30/12/2026
+-- dernière mise à jour: 1/1/2027
 
 package outils is
 
@@ -31,18 +31,35 @@ package outils is
       A : Positive := 2026;
    end record;
 
-   -- Sous-programmes sur les chaînes (T_Mot)
+   -- ------------------------------------------------------------------
+   -- 0. Utilitaires communs
+   -- ------------------------------------------------------------------
 
-   -- Convertit un String quelconque en T_Mot (supprime les espaces finaux, complète avec ' ')
+   -- Retourne True si l'annee A est bissextile, False sinon
+   function EstBissextile (A : Positive) return Boolean;
+
+   -- Determine les bornes utiles d'une chaine sans espaces de debut/fin
+   procedure BornesUtiles (S : in String; Deb, Fin : out Integer);
+
+   -- Saisit un entier valide compris entre Min_Val et Max_Val inclus
+   procedure SaisirEntierBorne
+     (Invite : in String; Min_Val, Max_Val : in Integer; Val : out Integer);
+
+   -- ------------------------------------------------------------------
+   -- 1. Sous-programmes sur les chaînes (T_Mot)
+   -- ------------------------------------------------------------------
+
+   -- Convertit un String quelconque en T_Mot
+   -- (supprime les espaces de début et de fin, tronque à TAILLE_NOM, complète avec ' ')
    function versMot (S : String) return T_Mot;
 
-   -- Saisit un mot au clavier
+   -- Saisit un mot non vide au clavier (sans invite initiale, longueur max TAILLE_NOM)
    procedure saisieMot (Mot : out T_Mot);
 
-   -- Affiche uniquement les caractères utiles d'un mot (1 .. Mot.Longueur)
+   -- Affiche uniquement les caractères utiles d'un mot (1 .. Mot.Longueur), sans saut de ligne
    procedure afficherMot (Mot : in T_Mot);
 
-   -- Compare deux mots (même longueur et mêmes caractères utiles)
+   -- Compare deux mots (même longueur et mêmes caractères utiles, sensible à la casse)
    function egauxMot (Mot1, Mot2 : T_Mot) return Boolean;
 
    -- Sous-programmes sur les identités (T_Identite)
@@ -53,7 +70,7 @@ package outils is
    -- Affiche une identité
    procedure afficherIdentite (Id : in T_Identite);
 
-   -- Compare deux identités (nom et prénom)
+   -- Compare deux identités (prenom et nom)
    function egalesIdentites (Id1, Id2 : T_Identite) return Boolean;
 
    -- Sous-programmes sur les dates (T_Date)
