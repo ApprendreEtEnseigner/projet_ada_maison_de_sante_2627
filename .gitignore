@@ -17,4 +17,11 @@
 /test_outils.ali
 /test_outils.exe
 /test_outils.o
-
+/test_patient.adb
+/test_patient.ali
+/test_patient.exe
+/test_patient.o 
+/test_medecin.adb
+/test_medecin.ali
+/test_medecin.exe
+/test_medecin.o

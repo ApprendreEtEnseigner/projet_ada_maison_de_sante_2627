@@ -1,4 +1,4 @@
---! dernière mise à jour: 31/12/2026
+--! dernière mise à jour: 02/01/2027
 with Ada.Text_IO, Ada.Characters.Handling;
 use Ada.Text_IO, Ada.Characters.Handling;
 

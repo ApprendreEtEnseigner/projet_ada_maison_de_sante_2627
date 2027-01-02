@@ -50,6 +50,9 @@ package medecin is
 
    -- Procédures
 
+   --! procédure itulitaire pour formater affchge
+   procedure AfficherEntier (Val : in Natural);
+
    -- Affiche les informations d'un praticien donné
    procedure AfficherMedecin (M : in T_Medecin);
 
